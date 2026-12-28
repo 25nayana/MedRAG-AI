@@ -64,9 +64,6 @@ class RAGProcessor:
             logger.warning("No documents provided for reranking")
             return []
 
-        if len(documents) <= top_k:
-            logger.info(f"Document count ({len(documents)}) <= top_k ({top_k}), skipping rerank")
-            return documents
 
         try:
             # Create query-document pairs for scoring
