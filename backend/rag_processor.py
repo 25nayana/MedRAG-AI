@@ -151,10 +151,13 @@ class RAGProcessor:
         """
         if not documents:
             return []
+        try:
+            pairs = [(query, doc.page_content) for doc in documents]
+            scores = self.reranker.predict(pairs)
 
-        # Get scores
-        pairs = [(query, doc.page_content) for doc in documents]
-        scores = self.reranker.predict(pairs)
+        except Exception as e:
+            logger.error(f"Relevance filtering failed: {str(e)}", exc_info=True)
+            return documents[:max_docs]
 
         # Filter by threshold
         relevant = [
