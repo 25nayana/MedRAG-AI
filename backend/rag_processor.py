@@ -180,10 +180,9 @@ class RAGProcessor:
         return [doc for doc, _ in relevant[:max_docs]]
 
     def deduplicate_documents(
-        self,
-        documents: List[Document],
-        similarity_threshold: float = 0.9
-    ) -> List[Document]:
+     self,
+     documents: List[Document]
+) -> List[Document]:
         """
         Remove duplicate or highly similar documents
 
