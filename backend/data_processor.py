@@ -176,26 +176,17 @@ class DataProcessor:
 
     def _clean_text(self, text: str) -> str:
         """
-        Clean and normalize text content
-
-        Args:
-            text: Raw text from PDF
-
-        Returns:
-            Cleaned text
+        Clean and normalize text while preserving paragraph boundaries.
         """
-        # Remove extra whitespace
-        text = " ".join(text.split())
+        text = text.replace("\x00", "")
+        text = text.replace("\uf0b7", "")
 
-        # Remove common PDF artifacts
-        text = text.replace("\x00", "")  # Null bytes
-        text = text.replace("\uf0b7", "")  # Bullet points
-
-        # Normalize line breaks
         text = text.replace("\r\n", "\n")
         text = text.replace("\r", "\n")
 
-        return text.strip()
+        lines = [" ".join(line.split()) for line in text.split("\n")]
+
+        return "\n".join(lines).strip()
 
     def process_directory(self, data_dir: str) -> List[Document]:
         """
