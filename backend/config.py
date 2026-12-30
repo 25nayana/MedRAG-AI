@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 from typing import Optional
 
 # Load environment variables
-load_dotenv()
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 class Config:
     """Configuration class with validation"""
@@ -46,7 +46,7 @@ class Config:
     ENABLE_SAFETY_FILTERS: bool = True
 
     # Data Paths
-    DATA_DIR: Path = Path("data")
+    DATA_DIR: Path = Path(__file__).resolve().parent / "data"
 
     # Logging Configuration
     LOG_LEVEL: str = "INFO"
